@@ -178,29 +178,35 @@ end
 compy.input.shortcuts.keypressed["shift+escape"] =
     compy.input.fn.stop_here(on_escape)
 
-function game_key(k)
+-- The whole press is passed on, not just the key name: the
+-- plan buffer needs to know whether it is a fresh press or
+-- the keyboard repeating, and only the press itself can say
+-- so. Direct-control levels ignore the extra arguments and
+-- keep repeating, which is how holding a direction has
+-- always queued a run of moves there.
+
+function game_key(k, sk, isrepeat)
   local fn = SYSTEM_KEYS[k]
   if fn then
     fn()
   elseif ctrl_pressed then
-    ctrl_pressed(k)
+    ctrl_pressed(k, sk, isrepeat)
   end
 end
 
-function love.keypressed(k)
+function love.keypressed(k, sk, isrepeat)
   if k == "escape" then
     return
   end
   if GS.mode == "menu" then
     menu_key(k)
   else
-    game_key(k)
+    game_key(k, sk, isrepeat)
   end
 end
 
 function love.keyreleased(k)
   release_shift(k)
-  plan_key_up(k)
 end
 
 function love.resize()
