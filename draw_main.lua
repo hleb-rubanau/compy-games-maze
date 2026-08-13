@@ -308,11 +308,6 @@ end
 
 love.mousepressed = SYSTEM_KEYS.menu
 
-function is_shift_down()
-  local down = love.keyboard.isDown
-  return down("lshift") or down("rshift")
-end
-
 -- Shift+Esc steps back to this program's menu. Registered
 -- as a combo rather than matched by hand inside the key
 -- handler, which is what makes it reach Free draw at all:

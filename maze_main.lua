@@ -147,11 +147,6 @@ end
 
 love.mousepressed = SYSTEM_KEYS.menu
 
-function is_shift_down()
-  local d = love.keyboard.isDown
-  return d("lshift") or d("rshift")
-end
-
 -- Shift+Esc steps back one level within the game: a game
 -- level returns to the track menu; the menu is the top
 -- level, so it is a no-op there (UX standard -- leaving the
