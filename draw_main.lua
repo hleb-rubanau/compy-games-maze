@@ -370,7 +370,14 @@ function drawGameKey(key)
   end
 end
 
-function love.keypressed(key)
+-- Declared as a hook rather than left as love.keypressed,
+-- because combos are registered on this same channel above:
+-- Shift+Esc and the Tab family are offered every press
+-- first and can take one, so this no longer sees them all.
+-- Written as a plain callback it would read as though it
+-- did.
+
+compy.input.hooks.keypressed = function(key)
   if key == "escape" then
     return
   end

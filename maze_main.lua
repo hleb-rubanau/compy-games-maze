@@ -233,7 +233,20 @@ function game_key(k, sk, isrepeat)
   end
 end
 
-function love.keypressed(k, sk, isrepeat)
+-- Declared as a hook rather than left as love.keypressed,
+-- because combos are registered on this same channel above:
+-- Shift+Esc and the Tab family are offered every press
+-- first and can take one, so this no longer sees them all.
+-- Written as a plain callback it would read as though it
+-- did. The other channels here are still callbacks --
+-- nothing is registered ahead of them, so nothing about
+-- them is hidden.
+--
+-- Bare Escape stops here and goes no further, as it always
+-- has; the shifted form was taken by a combo before this
+-- ran.
+
+compy.input.hooks.keypressed = function(k, sk, isrepeat)
   if k == "escape" then
     return
   end
