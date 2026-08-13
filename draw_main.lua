@@ -264,15 +264,48 @@ function stepDrawProgram(dt)
   end
 end
 
-tab_was_down = false
+-- Tab moves on to the next picture once this one is done.
+--
+-- It used to be found by watching the key each frame and
+-- comparing against last frame -- which is a press,
+-- described the long way. A press can be asked for
+-- directly, and one that is asked for arrives even while
+-- the command editor is open, which is why the
+-- frame-watching existed at all: Free draw never closes its
+-- field.
+--
+-- Repeats are dropped, or a held Tab would walk through the
+-- pictures; the press still travels on to the field
+-- afterwards, as it did before. Every combination the
+-- frame-watching answered to is listed, because watching a
+-- key ignores modifiers entirely -- which also invites the
+-- author to drop the ones nobody meant. alt+tab is listed
+-- for completeness; the desktop usually takes it first.
 
-function pollPictureProgression()
-  local down = love.keyboard.isDown("tab")
-  local edge = down and not tab_was_down
-  if edge and GS.won then
+TAB_COMBOS = {
+  "tab",
+  "shift+tab",
+  "ctrl+tab",
+  "alt+tab",
+  "ctrl+shift+tab",
+  "ctrl+alt+tab",
+  "alt+shift+tab",
+  "ctrl+alt+shift+tab"
+}
+
+function tabProgression()
+  if GS.screen ~= "game" then
+    return
+  end
+  if GS.won then
     nextPictureLevel()
   end
-  tab_was_down = down
+end
+
+for _, combo in ipairs(TAB_COMBOS) do
+  compy.input.shortcuts.keypressed[combo] =
+      compy.input.fn.side_run(
+        compy.input.fn.ignore_repeat(tabProgression))
 end
 
 function love.update(dt)
@@ -280,7 +313,6 @@ function love.update(dt)
   if GS.screen ~= "game" then
     return
   end
-  pollPictureProgression()
   stepDrawProgram(dt)
   if ctrl_update then
     ctrl_update(dt)

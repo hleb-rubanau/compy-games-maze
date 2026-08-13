@@ -70,21 +70,61 @@ end
 
 -- Main Loop
 
-tab_was_down = false
+-- Tab moves the level on: forward after a win, back to the
+-- start after a failed run, and a plain restart otherwise.
+--
+-- It used to be found by watching the key each frame and
+-- comparing against last frame -- which is a press,
+-- described the long way. A press is something the runtime
+-- can be asked for directly, and one that is asked for
+-- arrives even while the command editor is open, which is
+-- why the frame-watching existed at all.
+--
+-- Repeats are dropped: watching for the edge ignored a held
+-- key, and without saying so here a held Tab would walk
+-- through the levels.
+--
+-- The press still travels on afterwards, reaching the
+-- command field on editor levels exactly as it did before.
+-- A tab landing in the field is odd, but it is the odd
+-- thing this game already does, and not this migration's to
+-- decide.
+--
+-- Every combination the frame-watching answered to is
+-- listed, because watching a key ignores modifiers entirely.
+-- The list is the honest form of that: it says which
+-- gestures the game claims, and invites the author to drop
+-- the ones nobody meant. alt+tab is here for completeness --
+-- the desktop usually takes it before any program sees it.
 
-function poll_tab_progression()
-  local down = love.keyboard.isDown("tab")
-  local edge = down and not tab_was_down
-  if edge then
-    if GS.celebrating or GS.won then
-      next_level()
-    elseif GS.failed then
-      reset_after_fail()
-    else
-      reset_level()
-    end
+TAB_COMBOS = {
+  "tab",
+  "shift+tab",
+  "ctrl+tab",
+  "alt+tab",
+  "ctrl+shift+tab",
+  "ctrl+alt+tab",
+  "alt+shift+tab",
+  "ctrl+alt+shift+tab"
+}
+
+function tab_progression()
+  if GS.mode ~= "game" then
+    return
   end
-  tab_was_down = down
+  if GS.celebrating or GS.won then
+    next_level()
+  elseif GS.failed then
+    reset_after_fail()
+  else
+    reset_level()
+  end
+end
+
+for _, combo in ipairs(TAB_COMBOS) do
+  compy.input.shortcuts.keypressed[combo] =
+      compy.input.fn.side_run(
+        compy.input.fn.ignore_repeat(tab_progression))
 end
 
 -- Return to the start menu, dropping game input. The
@@ -120,7 +160,6 @@ function love.update(dt)
   if GS.mode ~= "game" then
     return
   end
-  poll_tab_progression()
   step_program(dt)
   if ctrl_update then
     ctrl_update(dt)
