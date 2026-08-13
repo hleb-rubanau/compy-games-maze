@@ -216,6 +216,12 @@ end
 
 compy.input.shortcuts.keypressed["shift+escape"] =
     compy.input.fn.stop_here(on_escape)
+compy.input.shortcuts.keypressed["alt+shift+escape"] =
+    compy.input.fn.stop_here(on_escape)
+compy.input.shortcuts.keypressed["ctrl+shift+escape"] =
+    compy.input.fn.stop_here(on_escape)
+compy.input.shortcuts.keypressed["ctrl+alt+shift+escape"] =
+    compy.input.fn.stop_here(on_escape)
 
 -- The whole press is passed on, not just the key name: the
 -- plan buffer needs to know whether it is a fresh press or
