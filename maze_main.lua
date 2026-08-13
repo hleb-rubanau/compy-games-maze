@@ -87,12 +87,17 @@ function poll_tab_progression()
   tab_was_down = down
 end
 
--- Return to the start menu, dropping game input.
+-- Return to the start menu, dropping game input. The
+-- command field goes with it: nothing else can close one,
+-- so a field left open here would sit over the menu for the
+-- rest of the session, taking a share of every key the menu
+-- is trying to read.
 
 function to_menu()
   GS.mode = "menu"
   ctrl_update = nil
   ctrl_pressed = nil
+  compy.input.hide()
 end
 
 -- Advance the running program one frame: progress any
@@ -150,15 +155,33 @@ end
 -- Shift+Esc steps back one level within the game: a game
 -- level returns to the track menu; the menu is the top
 -- level, so it is a no-op there (UX standard -- leaving the
--- game to the console is Ctrl+Esc / the host). On editor
--- levels the text modal consumes keys, so this reaches us
--- only on direct-control levels and the menu.
+-- game to the console is Ctrl+Esc / the host).
+--
+-- It is registered as a combo rather than matched by hand
+-- inside the key handler, and that is what makes it reach
+-- editor levels: a combo is offered the key before the
+-- command field is, so an active field no longer hides the
+-- gesture. The typed "<" command stays as it is -- children
+-- who learned it keep it, and retiring it is the author's
+-- call, not this migration's.
+--
+-- The handler consumes: without that the same press would
+-- also reach the field, which clears it, so one keystroke
+-- would leave the game AND wipe the draft behind it.
+--
+-- No repeat filter, deliberately: the hand-matched version
+-- had none either (this program's key handler never
+-- received the repeat flag), and a second firing finds
+-- GS.mode already off "game" and does nothing.
 
 function on_escape()
   if GS.mode == "game" then
     to_menu()
   end
 end
+
+compy.input.shortcuts.keypressed["shift+escape"] =
+    compy.input.fn.stop_here(on_escape)
 
 function game_key(k)
   local fn = SYSTEM_KEYS[k]
@@ -171,9 +194,6 @@ end
 
 function love.keypressed(k)
   if k == "escape" then
-    if is_shift_down() then
-      on_escape()
-    end
     return
   end
   if GS.mode == "menu" then

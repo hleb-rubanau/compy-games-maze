@@ -216,6 +216,11 @@ function startDrawMode(mode)
   end
 end
 
+-- The command field goes with the screen: nothing else can
+-- close one, so a field left open here would sit over the
+-- menu for the rest of the session, taking a share of every
+-- key the menu is trying to read.
+
 function toDrawMenu()
   setPictureNavigationEnabled(false)
   GS.screen = "menu"
@@ -225,6 +230,7 @@ function toDrawMenu()
   player.queue_refs = { }
   ctrl_update = nil
   ctrl_pressed = nil
+  compy.input.hide()
 end
 
 function nextPictureLevel()
@@ -307,11 +313,26 @@ function is_shift_down()
   return down("lshift") or down("rshift")
 end
 
+-- Shift+Esc steps back to this program's menu. Registered
+-- as a combo rather than matched by hand inside the key
+-- handler, which is what makes it reach Free draw at all:
+-- that mode keeps its command field active the whole time,
+-- and a combo is offered the key before the field is. The
+-- typed "<" exit stays -- it is the author's command and
+-- their call to retire.
+--
+-- The handler consumes, or the same press would also reach
+-- the field, which clears it: one keystroke would leave the
+-- game and wipe the drawing's program behind it.
+
 function on_escape()
   if GS.screen == "game" then
     toDrawMenu()
   end
 end
+
+compy.input.shortcuts.keypressed["shift+escape"] =
+    compy.input.fn.stop_here(on_escape)
 
 function drawGameKey(key)
   local fn = SYSTEM_KEYS[key]
@@ -324,9 +345,6 @@ end
 
 function love.keypressed(key)
   if key == "escape" then
-    if is_shift_down() then
-      on_escape()
-    end
     return
   end
   if GS.screen == "menu" then
