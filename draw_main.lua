@@ -358,6 +358,12 @@ function on_escape()
   end
 end
 
+-- RISK, while the framework's own shortcuts are loosely gated:
+-- the two Ctrl variants below fire here on the press and are
+-- then undone on the release, because the platform reserves
+-- Ctrl+Escape without excluding the other modifiers and reads
+-- these chords as its own. Remove this note once framework
+-- shortcuts match their modifier set exactly.
 compy.input.shortcuts.keypressed["shift+escape"] =
     compy.input.fn.stop_here(on_escape)
 compy.input.shortcuts.keypressed["alt+shift+escape"] =
