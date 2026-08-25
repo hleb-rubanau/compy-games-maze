@@ -265,22 +265,15 @@ function stepDrawProgram(dt)
 end
 
 -- Tab moves on to the next picture once this one is done.
+-- A shortcut reaches it even while the command editor is
+-- open, which Free draw never closes.
 --
--- It used to be found by watching the key each frame and
--- comparing against last frame -- which is a press,
--- described the long way. A press can be asked for
--- directly, and one that is asked for arrives even while
--- the command editor is open, which is why the
--- frame-watching existed at all: Free draw never closes its
--- field.
---
--- Repeats are dropped, or a held Tab would walk through the
--- pictures; the press still travels on to the field
--- afterwards, as it did before. Every combination the
--- frame-watching answered to is listed, because watching a
--- key ignores modifiers entirely -- which also invites the
--- author to drop the ones nobody meant. alt+tab is listed
--- for completeness; the desktop usually takes it first.
+-- ignore_repeat, or a held Tab walks through the pictures;
+-- side_run, so the press still travels on to the field.
+-- Every modifier combination is listed because a shortcut
+-- matches its modifiers exactly, and this gesture answers
+-- to all of them. alt+tab is listed for completeness; the
+-- desktop usually takes it first.
 
 TAB_COMBOS = {
   "tab",
@@ -340,17 +333,16 @@ end
 
 love.mousepressed = SYSTEM_KEYS.menu
 
--- Shift+Esc steps back to this program's menu. Registered
--- as a combo rather than matched by hand inside the key
--- handler, which is what makes it reach Free draw at all:
--- that mode keeps its command field active the whole time,
--- and a combo is offered the key before the field is. The
--- typed "<" exit stays -- it is the author's command and
--- their call to retire.
+-- Shift+Esc steps back to this program's menu. A combo
+-- rather than a test inside the key handler, which is what
+-- makes it reach Free draw at all: that mode keeps its
+-- command field active the whole time, and a combo is
+-- offered the key before the field is. The typed "<" exit
+-- stays.
 --
--- The handler consumes, or the same press would also reach
--- the field, which clears it: one keystroke would leave the
--- game and wipe the drawing's program behind it.
+-- stop_here, or the same press also reaches the field and
+-- clears it: one keystroke leaving the game and wiping the
+-- drawing's program behind it.
 
 function on_escape()
   if GS.screen == "game" then
@@ -376,12 +368,10 @@ function drawGameKey(key)
   end
 end
 
--- Declared as a hook rather than left as love.keypressed,
--- because combos are registered on this same channel above:
--- Shift+Esc and the Tab family are offered every press
--- first and can take one, so this no longer sees them all.
--- Written as a plain callback it would read as though it
--- did.
+-- A hook rather than love.keypressed, because combos are
+-- registered on this same channel above: Shift+Esc and the
+-- Tab family are offered every press first and may take it,
+-- so this does not see them all.
 
 compy.input.hooks.keypressed = function(key)
   if key == "escape" then

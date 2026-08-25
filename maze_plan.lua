@@ -131,12 +131,12 @@ function plan_dispatch(k)
   end
 end
 
--- A held key repeats keypresses; act on the edge only.
--- The runtime marks a repeat as one, so the press itself
--- says whether it is fresh. Tracking which keys were down
--- said the same thing until a release went missing -- a
--- window losing focus with a direction key held -- and then
--- that direction was refused for the rest of the session.
+-- A held key repeats keypresses; act on the edge only. The
+-- runtime marks a repeat as one, so the press itself says
+-- whether it is fresh -- where tracking which keys are down
+-- refuses a direction for the rest of the session if its
+-- release goes missing, as it does when a window loses
+-- focus with the key held.
 
 function plan_key(k, _, isrepeat)
   if isrepeat then

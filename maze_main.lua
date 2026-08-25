@@ -73,29 +73,15 @@ end
 -- Tab moves the level on: forward after a win, back to the
 -- start after a failed run, and a plain restart otherwise.
 --
--- It used to be found by watching the key each frame and
--- comparing against last frame -- which is a press,
--- described the long way. A press is something the runtime
--- can be asked for directly, and one that is asked for
--- arrives even while the command editor is open, which is
--- why the frame-watching existed at all.
+-- ignore_repeat, or a held Tab walks through the levels.
+-- side_run, so the press travels on afterwards and still
+-- reaches the command field on editor levels.
 --
--- Repeats are dropped: watching for the edge ignored a held
--- key, and without saying so here a held Tab would walk
--- through the levels.
---
--- The press still travels on afterwards, reaching the
--- command field on editor levels exactly as it did before.
--- A tab landing in the field is odd, but it is the odd
--- thing this game already does, and not this migration's to
--- decide.
---
--- Every combination the frame-watching answered to is
--- listed, because watching a key ignores modifiers entirely.
--- The list is the honest form of that: it says which
--- gestures the game claims, and invites the author to drop
--- the ones nobody meant. alt+tab is here for completeness --
--- the desktop usually takes it before any program sees it.
+-- Every modifier combination is listed because a shortcut
+-- matches its modifiers exactly, and this gesture answers
+-- to all of them. Drop the ones nobody meant, if any.
+-- alt+tab is listed for completeness -- the desktop
+-- usually takes it before any program sees it.
 
 TAB_COMBOS = {
   "tab",
@@ -191,21 +177,16 @@ love.mousepressed = SYSTEM_KEYS.menu
 -- level, so it is a no-op there (UX standard -- leaving the
 -- game to the console is Ctrl+Esc / the host).
 --
--- It is registered as a combo rather than matched by hand
--- inside the key handler, and that is what makes it reach
--- editor levels: a combo is offered the key before the
--- command field is, so an active field no longer hides the
--- gesture. The typed "<" command stays as it is -- children
--- who learned it keep it, and retiring it is the author's
--- call, not this migration's.
+-- A combo rather than a test inside the key handler, which
+-- is what makes it reach editor levels: a combo is offered
+-- the key before the command field is, so an open field
+-- cannot hide the gesture. The typed "<" command stays too.
 --
--- The handler consumes: without that the same press would
--- also reach the field, which clears it, so one keystroke
--- would leave the game AND wipe the draft behind it.
+-- stop_here, or the same press also reaches the field and
+-- clears it -- one keystroke leaving the game AND wiping
+-- the draft behind it.
 --
--- No repeat filter, deliberately: the hand-matched version
--- had none either (this program's key handler never
--- received the repeat flag), and a second firing finds
+-- No repeat filter, deliberately: a second firing finds
 -- GS.mode already off "game" and does nothing.
 
 function on_escape()
@@ -239,18 +220,15 @@ function game_key(k, sk, isrepeat)
   end
 end
 
--- Declared as a hook rather than left as love.keypressed,
--- because combos are registered on this same channel above:
--- Shift+Esc and the Tab family are offered every press
--- first and can take one, so this no longer sees them all.
--- Written as a plain callback it would read as though it
--- did. The other channels here are still callbacks --
--- nothing is registered ahead of them, so nothing about
--- them is hidden.
+-- A hook rather than love.keypressed, because combos are
+-- registered on this same channel above: Shift+Esc and the
+-- Tab family are offered every press first and may take it,
+-- so this does not see them all -- and a plain callback
+-- would read as though it did. The other channels stay
+-- callbacks; nothing is registered ahead of them.
 --
--- Bare Escape stops here and goes no further, as it always
--- has; the shifted form was taken by a combo before this
--- ran.
+-- Bare Escape stops here and goes no further; the shifted
+-- form was taken by a combo before this ran.
 
 compy.input.hooks.keypressed = function(k, sk, isrepeat)
   if k == "escape" then

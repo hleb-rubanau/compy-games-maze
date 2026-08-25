@@ -40,10 +40,8 @@ function input_prompt()
   return "Commands:"
 end
 
--- Submitting is an event now, not something a tick notices.
--- The runtime calls on_text_entered with the entered lines,
--- so the per-frame "did anything land?" poll is gone along
--- with the handle it polled.
+-- Submitting is an event: the runtime calls
+-- on_text_entered with the entered lines.
 
 function submit_program(lines)
   start_program(string.unlines(lines))
@@ -51,14 +49,12 @@ end
 
 -- The prompt is written only where it genuinely changes:
 -- arming a level, rejecting a program, and ending a run.
--- Anything that watched for a change instead would have to
--- remember the previous value to compare against, and that
--- remembered value is state this migration exists to remove.
+-- Watching for a change instead would mean remembering the
+-- previous value to compare against.
 --
--- show() only opens; over an already-open field it is
--- ignored and cannot change the prompt at all. Reconfigure
--- is what changes a live field, and the text is set
--- separately.
+-- show() only opens: over an already-open field it is
+-- ignored and cannot change the prompt. Reconfigure is what
+-- changes a live field, and the text is set separately.
 
 function open_editor(text)
   compy.input.show{
@@ -114,18 +110,16 @@ function editor_idle()
   return not player.anim and 0 == #(player.queue)
 end
 
--- What is left on the tick is the game's own question, not
--- the editor's: has the queue drained? Nothing sends an
--- event for an animation ending, so this one stays a poll.
+-- Still a poll, and the game's own question rather than the
+-- editor's: has the queue drained? Nothing raises an event
+-- for an animation ending.
 --
 -- The prompt comes back here because this is the moment the
 -- run ends -- once, not once per frame. Which runs get it
 -- back is finish_run's decision, read from what it leaves
 -- behind: a win starts an animation, a miss drops
 -- ctrl_update, and a crash does neither -- that is the case
--- the child edits and retries from. Testing what finish_run
--- left is how the previous shape behaved too, one frame
--- later, because it re-prompted from the following tick.
+-- the child edits and retries from.
 
 function rearm_input()
   if not editor_idle() then

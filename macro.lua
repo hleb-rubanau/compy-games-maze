@@ -67,14 +67,12 @@ end
 -- remembered from its press. A remembered flag survives a
 -- release that never arrives -- a window losing focus with
 -- the key down -- and then every later key starts a
--- recording instead of running, with the screen dimmed for
--- the rest of the session and no way back but a restart.
+-- recording instead of running, dimmed for the rest of the
+-- session with no way back but a restart.
 --
--- One difference this makes, with both Shift keys: holding
--- two and releasing one used to leave the flag off, so the
--- next key ran as a command. The keyboard says Shift is
--- still down, so it now names a macro instead. That is what
--- the dimmed screen has been showing either way.
+-- With both Shift keys: holding two and releasing one keeps
+-- the keyboard's answer true, so the next key still names a
+-- macro, which is what the dimmed screen is showing.
 
 function handle_key(k)
   if Key.is_shift(k) then
