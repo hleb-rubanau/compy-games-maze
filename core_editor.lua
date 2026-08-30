@@ -41,10 +41,10 @@ function input_prompt()
 end
 
 -- Submitting is an event: the runtime calls
--- on_text_entered with the entered lines.
+-- on_text_entered with the entered text.
 
-function submit_program(lines)
-  start_program(string.unlines(lines))
+function submit_program(text)
+  start_program(text)
 end
 
 -- The prompt is written only where it genuinely changes:
