@@ -55,6 +55,10 @@ end
 -- show() only shows: over an already-shown widget it is
 -- ignored and cannot change the prompt. Reconfigure is what
 -- changes a live widget, and the text is set separately.
+--
+-- "Widget" is compy.input's own name for it; this repo's own
+-- prose calls the same thing the command field. Comments
+-- written here on the input branch use the platform's word.
 
 function open_editor(text)
   compy.input.show{
