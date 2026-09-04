@@ -216,8 +216,8 @@ function startDrawMode(mode)
   end
 end
 
--- The command field goes with the screen: nothing else can
--- close one, so a field left open here would sit over the
+-- The command widget goes with the screen: nothing else can
+-- hide one, so a widget left shown here would sit over the
 -- menu for the rest of the session, taking a share of every
 -- key the menu is trying to read.
 
@@ -269,7 +269,7 @@ end
 -- open, which Free draw never closes.
 --
 -- ignore_repeat, or a held Tab walks through the pictures;
--- side_run, so the press still travels on to the field.
+-- side_run, so the press still travels on to the widget.
 -- Every modifier combination is listed because a shortcut
 -- matches its modifiers exactly, and this gesture answers
 -- to all of them. alt+tab is listed for completeness; the
@@ -336,11 +336,11 @@ love.mousepressed = SYSTEM_KEYS.menu
 -- Shift+Esc steps back to this program's menu. A combo
 -- rather than a test inside the key handler, which is what
 -- makes it reach Free draw at all: that mode keeps its
--- command field active the whole time, and a combo is
--- offered the key before the field is. The typed "<" exit
+-- command widget shown the whole time, and a combo is
+-- offered the key before the widget is. The typed "<" exit
 -- stays.
 --
--- stop_here, or the same press also reaches the field and
+-- stop_here, or the same press also reaches the widget and
 -- clears it: one keystroke leaving the game and wiping the
 -- drawing's program behind it.
 

@@ -52,9 +52,9 @@ end
 -- Watching for a change instead would mean remembering the
 -- previous value to compare against.
 --
--- show() only opens: over an already-open field it is
+-- show() only shows: over an already-shown widget it is
 -- ignored and cannot change the prompt. Reconfigure is what
--- changes a live field, and the text is set separately.
+-- changes a live widget, and the text is set separately.
 
 function open_editor(text)
   compy.input.show{
@@ -114,7 +114,7 @@ end
 -- editor's: has the queue drained? Nothing raises an event
 -- for an animation ending.
 --
--- The prompt comes back here because this is the moment the
+-- The widget comes back here because this is the moment the
 -- run ends -- once, not once per frame. Which runs get it
 -- back is finish_run's decision, read from what it leaves
 -- behind: a win starts an animation, a miss drops
@@ -138,9 +138,9 @@ end
 -- starts empty; rearm_editor() keeps the last program.
 --
 -- It goes through set_prompt rather than opening directly:
--- a level can arm while a field from the previous one is
--- still up, and opening over an open field is ignored --
--- which would silently drop both the text and the prompt
+-- a level can arm while a widget from the previous one is
+-- still shown, and showing over a shown widget is ignored --
+-- which would silently drop both the text and the label
 -- this was called to set.
 
 function arm_editor(text)

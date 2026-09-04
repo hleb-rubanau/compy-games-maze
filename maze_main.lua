@@ -75,7 +75,7 @@ end
 --
 -- ignore_repeat, or a held Tab walks through the levels.
 -- side_run, so the press travels on afterwards and still
--- reaches the command field on editor levels.
+-- reaches the command widget on editor levels.
 --
 -- Every modifier combination is listed because a shortcut
 -- matches its modifiers exactly, and this gesture answers
@@ -114,8 +114,8 @@ for _, combo in ipairs(TAB_COMBOS) do
 end
 
 -- Return to the start menu, dropping game input. The
--- command field goes with it: nothing else can close one,
--- so a field left open here would sit over the menu for the
+-- command widget goes with it: nothing else can hide one,
+-- so a widget left shown here would sit over the menu for the
 -- rest of the session, taking a share of every key the menu
 -- is trying to read.
 
@@ -179,10 +179,10 @@ love.mousepressed = SYSTEM_KEYS.menu
 --
 -- A combo rather than a test inside the key handler, which
 -- is what makes it reach editor levels: a combo is offered
--- the key before the command field is, so an open field
+-- the key before the command widget is, so a shown widget
 -- cannot hide the gesture. The typed "<" command stays too.
 --
--- stop_here, or the same press also reaches the field and
+-- stop_here, or the same press also reaches the widget and
 -- clears it -- one keystroke leaving the game AND wiping
 -- the draft behind it.
 --
