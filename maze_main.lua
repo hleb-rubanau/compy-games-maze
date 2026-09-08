@@ -250,10 +250,12 @@ compy.input.hooks.keypressed = function(k, sk, isrepeat)
   end
 end
 
--- Also a hook, and deliberately WITHOUT a return: this only
--- tracks whether shift is still down, so it claims nothing and
--- the release goes on to whatever is below it. As
--- love.keyreleased it would have consumed the channel
+-- Also a hook, and deliberately WITHOUT a return. Releasing
+-- Shift ENDS a macro recording (macro.lua, release_shift):
+-- an edge, not remembered state -- whether Shift is down is
+-- asked of the keyboard, in handle_key. So this claims
+-- nothing and the release goes on to whatever is below it.
+-- As love.keyreleased it would have consumed the channel
 -- (doc/input_api.md, "Event hooks and shortcuts -- when to use
 -- which").
 compy.input.hooks.keyreleased = function(k)
