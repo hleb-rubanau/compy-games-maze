@@ -170,7 +170,16 @@ function SYSTEM_KEYS.menu()
   sfx.sword()
 end
 
-love.mousepressed = SYSTEM_KEYS.menu
+-- A hook rather than love.mousepressed: this program shows the
+-- command widget on editor levels, and a handler captured from
+-- love.* consumes its channel outright, leaving nothing for
+-- anything below it (doc/input_api.md, "Event hooks and
+-- shortcuts -- when to use which"). Every click toggles the
+-- grid here, so every click is claimed.
+compy.input.hooks.mousepressed = function()
+  SYSTEM_KEYS.menu()
+  return true
+end
 
 -- Shift+Esc steps back one level within the game: a game
 -- level returns to the track menu; the menu is the top
@@ -241,7 +250,13 @@ compy.input.hooks.keypressed = function(k, sk, isrepeat)
   end
 end
 
-function love.keyreleased(k)
+-- Also a hook, and deliberately WITHOUT a return: this only
+-- tracks whether shift is still down, so it claims nothing and
+-- the release goes on to whatever is below it. As
+-- love.keyreleased it would have consumed the channel
+-- (doc/input_api.md, "Event hooks and shortcuts -- when to use
+-- which").
+compy.input.hooks.keyreleased = function(k)
   release_shift(k)
 end
 
