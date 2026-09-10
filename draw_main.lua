@@ -231,6 +231,7 @@ function toDrawMenu()
   ctrl_update = nil
   ctrl_pressed = nil
   compy.input.hide()
+  armDrawMenuGuards()
 end
 
 function nextPictureLevel()
@@ -398,6 +399,10 @@ compy.input.hooks.keypressed = function(key)
     drawGameKey(key)
   end
 end
+
+-- The game boots on the menu, so its echo guards are armed once
+-- here at load; toDrawMenu re-arms them on every return.
+armDrawMenuGuards()
 
 function love.resize()
   local active = GS.init and GS.screen == "game"
